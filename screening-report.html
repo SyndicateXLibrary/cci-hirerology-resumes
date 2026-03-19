@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Screening Report — Automotive Service Performance Coach</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a2e; }
+
+  header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 40px 48px;
+    border-bottom: 4px solid #e94560;
+  }
+  header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  header p { margin-top: 8px; color: #a0aec0; font-size: 14px; }
+  .meta { display: flex; gap: 32px; margin-top: 20px; }
+  .meta-item { text-align: center; }
+  .meta-item .num { font-size: 32px; font-weight: 800; color: #e94560; }
+  .meta-item .label { font-size: 12px; color: #718096; text-transform: uppercase; letter-spacing: 1px; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 40px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    border-left: 5px solid transparent;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+
+  .card.strong { border-left-color: #38a169; }
+  .card.hire { border-left-color: #3182ce; }
+  .card.conditional { border-left-color: #d69e2e; }
+
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .card-header h3 { font-size: 18px; font-weight: 700; }
+  .rank { font-size: 13px; color: #718096; font-weight: 500; margin-bottom: 2px; }
+
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600;
+  }
+  .badge.strong { background: #c6f6d5; color: #276749; }
+  .badge.hire { background: #bee3f8; color: #2a69ac; }
+  .badge.conditional { background: #fefcbf; color: #975a16; }
+  .badge.stars { background: #f7fafc; color: #2d3748; font-size: 14px; }
+
+  .card-body { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .card-body .field { font-size: 14px; }
+  .card-body .field .key { color: #718096; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .card-body .field .val { font-weight: 500; color: #1a202c; }
+  .card-body .field.full { grid-column: 1 / -1; }
+
+  .metrics { background: #f0fff4; border: 1px solid #c6f6d5; border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: #276749; }
+  .metrics .key { font-weight: 700; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .note { background: #fffbeb; border: 1px solid #f6e05e; border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 13px; color: #744210; }
+
+  .verdict-strip {
+    margin-top: 16px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .verdict-strip.strong { background: #c6f6d5; color: #22543d; }
+  .verdict-strip.hire { background: #bee3f8; color: #1a365d; }
+  .verdict-strip.conditional { background: #fefcbf; color: #744210; }
+
+  /* Declined table */
+  .declined-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+  .declined-table th { background: #2d3748; color: white; text-align: left; padding: 12px 16px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .declined-table td { padding: 11px 16px; font-size: 14px; border-bottom: 1px solid #e2e8f0; }
+  .declined-table tr:last-child td { border-bottom: none; }
+  .declined-table tr:hover td { background: #f7fafc; }
+  .declined-table td:first-child { font-weight: 600; }
+
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .summary-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+  .summary-card .num { font-size: 36px; font-weight: 800; }
+  .summary-card .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #718096; margin-top: 4px; }
+  .summary-card.s1 .num { color: #38a169; }
+  .summary-card.s2 .num { color: #3182ce; }
+  .summary-card.s3 .num { color: #d69e2e; }
+  .summary-card.s4 .num { color: #e53e3e; }
+
+  @media (max-width: 640px) {
+    .card-body { grid-template-columns: 1fr; }
+    .summary-bar { grid-template-columns: repeat(2, 1fr); }
+    .meta { flex-wrap: wrap; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Resume Screening Report</h1>
+  <p>Role: Automotive Service Performance Coach &nbsp;·&nbsp; Hireology Job #2656665 &nbsp;·&nbsp; Screened: March 19, 2026</p>
+  <div class="meta">
+    <div class="meta-item"><div class="num">67</div><div class="label">Total Screened</div></div>
+    <div class="meta-item"><div class="num">8</div><div class="label">Strong Hires</div></div>
+    <div class="meta-item"><div class="num">10</div><div class="label">Hires</div></div>
+    <div class="meta-item"><div class="num">9</div><div class="label">Conditional</div></div>
+    <div class="meta-item"><div class="num">40</div><div class="label">Declined</div></div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="summary-bar">
+    <div class="summary-card s1"><div class="num">8</div><div class="lbl">✅ Strong Hire</div></div>
+    <div class="summary-card s2"><div class="num">10</div><div class="lbl">✅ Hire</div></div>
+    <div class="summary-card s3"><div class="num">9</div><div class="lbl">⚠️ Conditional</div></div>
+    <div class="summary-card s4"><div class="num">40</div><div class="lbl">❌ Declined</div></div>
+  </div>
+
+  <!-- STRONG HIRES -->
+  <div class="section-title">✅ Strong Hires</div>
+
+  <!-- 1. Jeffrey McBane -->
+  <div class="card strong">
+    <div class="card-header">
+      <div>
+        <div class="rank">#1 Overall</div>
+        <h3>Jeffrey McBane</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐ 🔴 🏆</span>
+          <span class="badge strong">✅ Strong Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">Platform Fixed Operations Director — Hudson Automotive Group</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">6+ years in FOD roles</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Greensboro Nissan, Greensboro CDJR, BMW of Greensboro, Volvo Cars Greensboro (Hudson/Asbury Automotive)</div></div>
+    </div>
+    <div class="metrics">
+      <div class="key">🔴 Quantifiable Wins</div>
+      Greensboro Nissan: $425K → $500K fixed gross in 4 months &nbsp;·&nbsp;
+      Greensboro CDJR: $285K → $550K in 4 months &nbsp;·&nbsp;
+      BMW of Greensboro: $485K → $730K in 12 months &nbsp;·&nbsp;
+      Volvo: $150K → $260K in 6 months &nbsp;·&nbsp;
+      CSI above national avg at all stores &nbsp;·&nbsp; BMW, CDJR & Nissan Gold certified
+    </div>
+    <div class="verdict-strip strong">✅ STRONG HIRE — Most metrics-loaded resume in the entire pool. Multi-brand Platform FOD with hard gross profit data at every store. Call first.</div>
+  </div>
+
+  <!-- 2. Stephen Clark -->
+  <div class="card strong">
+    <div class="card-header">
+      <div>
+        <div class="rank">#2 Overall</div>
+        <h3>Stephen Clark</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐ 🔴 🏆</span>
+          <span class="badge strong">✅ Strong Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">Parts & Service Director — Paul Thigpen Ford Lincoln</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">15+ years across 5 franchised dealers</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Antelope Valley Chevrolet (8 yrs), AutoNation Honda Valencia (4 yrs), Coast Chevrolet (2 yrs), Tenneson Nissan (1.5 yrs), Paul Thigpen Ford Lincoln (current)</div></div>
+    </div>
+    <div class="metrics">
+      <div class="key">🔴 Quantifiable Wins</div>
+      Tenneson Nissan: 0.85 → 1.3 hrs/RO &nbsp;·&nbsp;
+      Coast Chevrolet: +45% gross profit in first full month &nbsp;·&nbsp;
+      AutoNation Honda: record-setting months &nbsp;·&nbsp; Consistent high CSI across all stores
+    </div>
+    <div class="verdict-strip strong">✅ STRONG HIRE — 15+ years across corporate, independent, and franchise. Real metrics at every stop.</div>
+  </div>
+
+  <!-- 3. Doug Bzotte -->
+  <div class="card strong">
+    <div class="card-header">
+      <div>
+        <div class="rank">#3 Overall</div>
+        <h3>Doug Bzotte</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐ 🔴 🏆</span>
+          <span class="badge strong">✅ Strong Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">Dealer Operations Manager — Rocky Top Automotive Group</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">5+ years in dealer ops / SM roles at franchise dealers</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Rocky Top Automotive Group (multi-rooftop, Kodak TN); prior franchise & independent experience</div></div>
+    </div>
+    <div class="metrics">
+      <div class="key">🔴 Quantifiable Wins</div>
+      ~20% fixed ops revenue growth at Rocky Top &nbsp;·&nbsp;
+      Recovered $200K+ in expired warranty claims &nbsp;·&nbsp;
+      Back-to-back Service Manager of the Year 2020 & 2021 &nbsp;·&nbsp; Multiple regional/national manufacturer awards
+    </div>
+    <div class="verdict-strip strong">✅ STRONG HIRE — Executive-level fixed ops operator. Six Sigma discipline, coaching-first approach, hard results.</div>
+  </div>
+
+  <!-- 4. James Noullet -->
+  <div class="card strong">
+    <div class="card-header">
+      <div>
+        <div class="rank">#4</div>
+        <h3>James Noullet</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐ 🔴</span>
+          <span class="badge strong">✅ Strong Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">On health leave (returning 2025)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">14 years at Supreme Toyota</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Supreme Toyota — Hammond, LA (14 yrs); promoted to SD overseeing Toyota + sister Ford store</div></div>
+    </div>
+    <div class="metrics">
+      <div class="key">🔴 Quantifiable Wins</div>
+      Tripled sales gross &nbsp;·&nbsp; Increased hrs/RO and ELR &nbsp;·&nbsp; 19% sales gross increase overseeing dual stores &nbsp;·&nbsp;
+      #1 of 1,600 service consultants — 2004 GM Mark of Excellence (prior role)
+    </div>
+    <div class="note">⚕️ Note: Took health leave March 2024. Had a liver transplant December 2024. Fully recovered and actively seeking work in 2025.</div>
+    <div class="verdict-strip strong">✅ STRONG HIRE — 14 years at one Toyota store with elite metrics. Disclosed health situation is resolved.</div>
+  </div>
+
+  <!-- 5. Billy "Rusty" Cox -->
+  <div class="card strong">
+    <div class="card-header">
+      <div>
+        <div class="rank">#5</div>
+        <h3>Billy "Rusty" Cox</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐ 🔴 🏆</span>
+          <span class="badge strong">✅ Strong Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">Parts & Service Director — Elder Mitsubishi (Cedar Park & Killeen, TX)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">18+ years across 3 franchised dealers</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Elder Mitsubishi (2015–present, 10+ yrs), Roger Beasley Mazda (2009–2015, 6 yrs), Cleo Bay Suzuki (2007–2009, 2 yrs)</div></div>
+    </div>
+    <div class="metrics">
+      <div class="key">🔴 Quantifiable Wins</div>
+      #40 nationally for Kia + #1 in Region for CSI (2004) &nbsp;·&nbsp; GM Bronze Award for customer satisfaction &nbsp;·&nbsp;
+      37-person team across 2 locations
+    </div>
+    <div class="verdict-strip strong">✅ STRONG HIRE — 18+ years in P&S Director and SM roles at franchised dealers. Proven CSI performer.</div>
+  </div>
+
+  <!-- 6. Christina Coles -->
+  <div class="card strong">
+    <div class="card-header">
+      <div>
+        <div class="rank">#6</div>
+        <h3>Christina Coles</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐ 🔴 🏆</span>
+          <span class="badge strong">✅ Strong Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">Fixed Operations Director — Cole Automotive Group (Portage, MI)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">11+ years in FOD/SD roles</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Cole Automotive Group (2022–present), Gurley Leep Automotive (2018–2022, 4 yrs), John Tapper Automotive — Ford + GM (2016–2018), Lakeview Ford Lincoln (2014–2016)</div></div>
+    </div>
+    <div class="metrics">
+      <div class="key">🔴 Quantifiable Wins</div>
+      Lakeview Ford: +29.5% shop proficiency, +27% profits, +$7/hr ELR, Won 1st place Most Improved Service Experience &nbsp;·&nbsp;
+      Tapper: +33% profits first year &nbsp;·&nbsp; Cole: culture turnaround driving "unbelievable profits"
+    </div>
+    <div class="verdict-strip strong">✅ STRONG HIRE — 11+ years of FOD/SD leadership across multiple franchised dealer groups with documented results.</div>
+  </div>
+
+  <!-- 7. Carlos Cervantes -->
+  <div class="card strong">
+    <div class="card-header">
+      <div>
+        <div class="rank">#7</div>
+        <h3>Carlos Cervantes</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐ 🔴 🏆</span>
+          <span class="badge strong">✅ Strong Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">Real estate investor (automotive gap since 2020)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">6 years at franchised BMW/MINI dealers</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">BMW/MINI of San Antonio (SM, 2010–2013, 3 yrs), BMW/MINI of El Paso (S&P Director, 2007–2010, 3 yrs)</div></div>
+    </div>
+    <div class="metrics">
+      <div class="key">🔴 Quantifiable Wins</div>
+      #1 national MINI USA CSI ranking 2011 & 2012 &nbsp;·&nbsp;
+      BMW top-3 national CSI &nbsp;·&nbsp; +18% technician productivity &nbsp;·&nbsp;
+      +28% service gross profit &nbsp;·&nbsp; CSI from bottom → top 10% in market within 2 years
+    </div>
+    <div class="note">⚠️ 5-year gap from automotive (2020–present). Also managed Tesla TX service (2013–2020, not franchised). Probe re-entry motivation in interview.</div>
+    <div class="verdict-strip strong">✅ STRONG HIRE — Elite BMW/MINI credentials with exceptional CSI and gross profit results. Gap worth exploring on the call.</div>
+  </div>
+
+  <!-- 8. Jonathan Kendall -->
+  <div class="card strong">
+    <div class="card-header">
+      <div>
+        <div class="rank">#8</div>
+        <h3>Jonathan Kendall</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐ 🏆</span>
+          <span class="badge strong">✅ Strong Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">Fixed Operations Director — Cecil Clark Chevrolet (Leesburg, FL)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">7.5 years as FOD at same franchised Chevy dealer</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Cecil Clark Chevrolet — GM Mark of Excellence recipient</div></div>
+    </div>
+    <div class="note">⚠️ Career is heavily collision-focused (collision center manager, estimator, painter background). Probe depth in service lane P&L during interview.</div>
+    <div class="verdict-strip strong">✅ STRONG HIRE — 7.5 years as FOD at a franchised Chevy dealer with GM recognition. Flag collision background in interview.</div>
+  </div>
+
+
+  <!-- HIRES -->
+  <div class="section-title">✅ Hires</div>
+
+  <!-- Gary Fields -->
+  <div class="card hire">
+    <div class="card-header">
+      <div>
+        <h3>Gary Fields</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐ 🏆</span>
+          <span class="badge hire">✅ Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">SM — Faulkner Buick GMC (March 2023–present)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">25+ years in SM/SD/FOD/GM roles</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Faulkner Buick GMC (current), Chapman Auto Group FOD (2013–2023, 10 yrs — Ford/Chevy/Nissan/VW), Peruzzi Buick GMC GM (2005–2013, 7 yrs), Ryan Lincoln Mercury Kia SD (2003–2005), Chapman Ford SD (1999–2003)</div></div>
+    </div>
+    <div class="verdict-strip hire">✅ HIRE — 25+ years of qualifying tenure across franchised dealer groups. Board member at 2 community college auto programs.</div>
+  </div>
+
+  <!-- Joshua Switala -->
+  <div class="card hire">
+    <div class="card-header">
+      <div>
+        <h3>Joshua Switala</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐</span>
+          <span class="badge hire">✅ Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">SM — Mercedes Benz of Chantilly (Aug 2023–present)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">10+ years across 4 franchised brands</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Mercedes Benz of Chantilly (current), Ted Britt Ford Lincoln SD (2021–2023), Springfield Toyota SM (2018–2020), Volvo Cars Fredericksburg SM (2014–2018)</div></div>
+    </div>
+    <div class="verdict-strip hire">✅ HIRE — 10+ years of SM/SD experience across luxury and mainstream brands at franchised dealers. No hard metrics on the resume.</div>
+  </div>
+
+  <!-- Joe Green -->
+  <div class="card hire">
+    <div class="card-header">
+      <div>
+        <h3>Joe Green</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐</span>
+          <span class="badge hire">✅ Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">SM — Red Rock Chevrolet GMC (Aug 1997–present)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">28 years at one GM dealership</div></div>
+    </div>
+    <div class="note">⚠️ Resume is sparse — skills list only, zero accomplishments or metrics. 28 consecutive years at one franchised GM dealer is the story. Worth a conversation.</div>
+    <div class="verdict-strip hire">✅ HIRE — 28 years as SM at one GM store speaks for itself. Resume doesn't do him justice — call him.</div>
+  </div>
+
+  <!-- Michael Mayeux -->
+  <div class="card hire">
+    <div class="card-header">
+      <div>
+        <h3>Michael Mayeux</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐⭐</span>
+          <span class="badge hire">✅ Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">Service Director — Robbins Chevrolet</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">12+ years as SD at GM dealers</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Robbins Chevrolet (5 yrs), Group 1 Automotive (2.5 yrs), Classic Southeast Texas (28 yrs)</div></div>
+    </div>
+    <div class="verdict-strip hire">✅ HIRE — 35 years automotive, 12+ as SD. Group 1 Automotive + Chevy. No hard metrics but tenure is undeniable.</div>
+  </div>
+
+  <!-- Michael Blair -->
+  <div class="card hire">
+    <div class="card-header">
+      <div>
+        <h3>Michael Blair</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐ 🏆</span>
+          <span class="badge hire">✅ Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">Service Director — BMW of Fremont (AutoNation)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">6 years in Director-level roles at AutoNation</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">AutoNation BMW Fremont, AutoNation Honda Fremont, MINI of Stevens Creek, Maserati/Alfa Romeo Stevens Creek — all AutoNation</div></div>
+    </div>
+    <div class="note">⚠️ Resume is very sparse — no metrics, no bullet points. Worth a call to get him to elaborate.</div>
+    <div class="verdict-strip hire">✅ HIRE — Consistent Director progression through AutoNation luxury brands. Make him sell himself on the call.</div>
+  </div>
+
+  <!-- Christopher Bergstrom -->
+  <div class="card hire">
+    <div class="card-header">
+      <div>
+        <h3>Christopher Bergstrom</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐ 🏆</span>
+          <span class="badge hire">✅ Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">FOD — AutoNation Charlotte (July 2023–present)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">~4.5 years in FOD/P&S Director roles</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">AutoNation Charlotte (current), Albemarle Ford (2022–2023), Monroe Nissan P&S Director (2021–2022)</div></div>
+    </div>
+    <div class="verdict-strip hire">✅ HIRE — FOD across AutoNation and independent franchised dealers. No hard metrics but solid trajectory.</div>
+  </div>
+
+  <!-- Karl Brooks -->
+  <div class="card hire">
+    <div class="card-header">
+      <div>
+        <h3>Karl Brooks</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐ 🏆</span>
+          <span class="badge hire">✅ Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">FOD — Classic Ford Lincoln of Columbia, SC (July 2021–present)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">~7.5 years (FOD + Service Lane Manager at franchised dealers)</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Classic Ford Lincoln (4.5 yrs FOD), Jim Hudson Automotive Group (3 yrs Service Lane Manager)</div></div>
+    </div>
+    <div class="verdict-strip hire">✅ HIRE — FOD at Ford franchise + prior tenure at Jim Hudson (qualifying group). CSI above regional averages.</div>
+  </div>
+
+  <!-- Dennis King -->
+  <div class="card hire">
+    <div class="card-header">
+      <div>
+        <h3>Dennis King</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐</span>
+          <span class="badge hire">✅ Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">SM — Ada Motors / Burien Chevrolet (July 2018–Jan 2024)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">5.5 years at franchised GM dealer</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Burien Chevrolet (franchised GM). Coached 28-person tech team. ASE & GM certified.</div></div>
+    </div>
+    <div class="verdict-strip hire">✅ HIRE — 5.5 years as SM at a franchised Chevy store. No hard metrics but solid management experience.</div>
+  </div>
+
+  <!-- Najib Ayoub -->
+  <div class="card hire">
+    <div class="card-header">
+      <div>
+        <h3>Najib Ayoub</h3>
+        <div class="badges">
+          <span class="badge stars">⭐⭐⭐⭐</span>
+          <span class="badge hire">✅ Hire</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field"><div class="key">Current Title</div><div class="val">GM — Advance Auto Parts (retail — not a dealership)</div></div>
+      <div class="field"><div class="key">Qualifying Experience</div><div class="val">~4 years SD at Todd Judy Ford (2017–2021)</div></div>
+      <div class="field full"><div class="key">Dealerships</div><div class="val">Todd Judy Ford — Huntington, WV (franchised Ford dealer). Multiple OEM certifications (Toyota, Ford, Porsche, Audi, Honda).</div></div>
+    </div>
+    <div class="note">⚠️ Currently at Advance Auto Parts (retail) — not in automotive management. Current role is a non-dealership GM.</div>
+    <div class="verdict-strip hire">✅ HIRE — 4 years as SD at a franchised Ford dealer. Strong OEM cert portfolio. Probe why he left dealership world.</div>
+  </div>
+
+
+  <!-- CONDITIONAL -->
+  <div class="section-title">⚠️ Conditional</div>
+
+  <div class="card conditional">
+    <div class="card-header"><div><h3>Robert Peters</h3><div class="badges"><span class="badge stars">⭐⭐⭐ 🔴 🏆</span><span class="badge conditional">⚠️ Conditional</span></div></div></div>
+    <div class="card-body">
+      <div class="field"><div class="key">Dealerships</div><div class="val">Brown DCJR (SD, 4 months), IPAC DCJR & Mazda San Antonio (FOD, ~2 yrs), Northside Honda (P&S Director, 7 months)</div></div>
+    </div>
+    <div class="metrics"><div class="key">🔴 Metrics</div>+70% gross profit at Brown DCJR &nbsp;·&nbsp; +120% gross profit at Northside Honda in 7 months</div>
+    <div class="verdict-strip conditional">⚠️ CONDITIONAL — Exceptional metrics but very short tenures at each stop. Probe for stability.</div>
+  </div>
+
+  <div class="card conditional">
+    <div class="card-header"><div><h3>Andrew Eaves</h3><div class="badges"><span class="badge stars">⭐⭐⭐</span><span class="badge conditional">⚠️ Conditional</span></div></div></div>
+    <div class="card-body">
+      <div class="field"><div class="key">Dealerships</div><div class="val">Stanley Ford & Dodge (SM, Dec 2022–present, ~3 yrs), Crain Automotive SM (Apr 2021–Dec 2022, 1.5 yrs). NCM Service Management Graduate.</div></div>
+    </div>
+    <div class="verdict-strip conditional">⚠️ CONDITIONAL — 4.5 years at franchised dealers. No hard metrics. Young in the role but trajectory is right.</div>
+  </div>
+
+  <div class="card conditional">
+    <div class="card-header"><div><h3>Amber Mann</h3><div class="badges"><span class="badge stars">⭐⭐⭐</span><span class="badge conditional">⚠️ Conditional</span></div></div></div>
+    <div class="card-body">
+      <div class="field"><div class="key">Dealerships</div><div class="val">Germain Hyundai of Columbus SM (Oct 2025–present), Great Lakes Hyundai SM & Warranty Admin (Apr 2023–Oct 2025, 2.5 yrs). 18 years in industry.</div></div>
+    </div>
+    <div class="verdict-strip conditional">⚠️ CONDITIONAL — 3 years SM at Hyundai franchise. Strong warranty/CSI background. No hard metrics.</div>
+  </div>
+
+  <div class="card conditional">
+    <div class="card-header"><div><h3>Brett Tradup</h3><div class="badges"><span class="badge stars">⭐⭐⭐</span><span class="badge conditional">⚠️ Conditional</span></div></div></div>
+    <div class="card-body">
+      <div class="field"><div class="key">Dealerships</div><div class="val">Whitewater CDJR — SM (Oct 2022–present, ~3 yrs). Franchised CDJR. ASE Master Certified. Level 3 CDJR SM Training.</div></div>
+    </div>
+    <div class="verdict-strip conditional">⚠️ CONDITIONAL — 3 years at franchised CDJR store. Solid but no metrics. CSI 950+ focus.</div>
+  </div>
+
+  <div class="card conditional">
+    <div class="card-header"><div><h3>Sean Hartman</h3><div class="badges"><span class="badge stars">⭐ 🔴 🏆</span><span class="badge conditional">⚠️ Conditional</span></div></div></div>
+    <div class="card-body">
+      <div class="field"><div class="key">Dealerships</div><div class="val">Bob Loquercio Auto Group — FOD (Nov 2024–present, ~4 months). Prior: independent auto repair chain DM and tire shop SM.</div></div>
+    </div>
+    <div class="metrics"><div class="key">🔴 Metrics</div>+20% gross profit in first 6 months at Bob Loquercio (franchised Hyundai & GMC)</div>
+    <div class="verdict-strip conditional">⚠️ CONDITIONAL — Only 4 months at a franchised dealer but already showing results. Watch this one — could be a diamond in the rough.</div>
+  </div>
+
+  <div class="card conditional">
+    <div class="card-header"><div><h3>Matthew Antoniewicz</h3><div class="badges"><span class="badge stars">⭐⭐⭐</span><span class="badge conditional">⚠️ Conditional</span></div></div></div>
+    <div class="card-body">
+      <div class="field"><div class="key">Dealerships</div><div class="val">Ford of East Greenbush P&S Director (Sept 2023–present), Ford of Latham SM (Feb 2022–Mar 2023). Overlapping dates with Capitaland GMC Subaru P&S Manager.</div></div>
+    </div>
+    <div class="verdict-strip conditional">⚠️ CONDITIONAL — ~3 years qualifying at franchised Ford/GMC dealers. Overlapping employment dates need clarification before advancing.</div>
+  </div>
+
+  <div class="card conditional">
+    <div class="card-header"><div><h3>Douglas Hirsch</h3><div class="badges"><span class="badge stars">⭐⭐⭐</span><span class="badge conditional">⚠️ Conditional</span></div></div></div>
+    <div class="card-body">
+      <div class="field"><div class="key">Background</div><div class="val">23 years (1997–2020) across Saturn, Lexus, Toyota, BMW, Cadillac, Infiniti, Chevy, Buick GMC in Illinois — all franchised. Currently SA at Mastertek Auto Repair (independent).</div></div>
+    </div>
+    <div class="note">⚠️ No date breakdowns for each franchise employer. Currently non-management SA at independent shop.</div>
+    <div class="verdict-strip conditional">⚠️ CONDITIONAL — Rich 23-year franchise history but currently stepped back to SA. No specific date/employer detail to rate properly.</div>
+  </div>
+
+  <div class="card conditional">
+    <div class="card-header"><div><h3>George Davis</h3><div class="badges"><span class="badge stars">⭐⭐⭐</span><span class="badge conditional">⚠️ Conditional</span></div></div></div>
+    <div class="card-body">
+      <div class="field"><div class="key">Background</div><div class="val">FOD at State College Motors (Feb 2018–present, 7 yrs). Prior: FOD at Toyota & KIA of Scranton (2015–2016), SM at Ardmore Toyota (2015). Consultant at Dealer FX.</div></div>
+    </div>
+    <div class="note">⚠️ "State College Motors" employer type unclear — likely independent. Verify franchise status before advancing. 🔴 Note: CSI KPI improvement of 41% at Toyota/KIA of Scranton.</div>
+    <div class="verdict-strip conditional">⚠️ CONDITIONAL — Verify if State College Motors is a franchised dealer. If yes: strong candidate with metrics.</div>
+  </div>
+
+  <div class="card conditional">
+    <div class="card-header"><div><h3>George F. Maloney Jr.</h3><div class="badges"><span class="badge conditional">⚠️ Conditional</span></div></div></div>
+    <div class="card-body">
+      <div class="field"><div class="key">Background</div><div class="val">Current: Independent Consultant for J.D. Power (Jan 2023–present) + MSX International CEM Coach + GFM Automotive Consulting. Claims 30+ years retail automotive including FOD/GM roles at BMW, Mercedes, Toyota, Ford, Audi. No specific dealership employers or dates in resume.</div></div>
+    </div>
+    <div class="note">⚠️ Heavy consulting background. Prior dealership SM/FOD roles are referenced but not enumerated with employers/dates. Resume tells a great story without the receipts.</div>
+    <div class="verdict-strip conditional">⚠️ CONDITIONAL — Needs an interview to verify dealership management history. If track record is real, he could be strong.</div>
+  </div>
+
+
+  <!-- DECLINED -->
+  <div class="section-title">❌ Declined</div>
+
+  <table class="declined-table">
+    <thead>
+      <tr>
+        <th>Candidate</th>
+        <th>Reason for Decline</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Alfonso Kelly</td><td>No franchised dealership experience — Jeffrey Allen Inc. (marine/equipment), Advance Auto Parts (retail)</td></tr>
+      <tr><td>Andrew Clark</td><td>SM at Suburban Tire (tire shop). Only prior franchise: Assistant SM at Smart Toyota for 2 years — assistant title doesn't qualify</td></tr>
+      <tr><td>Brittany Bazile</td><td>"Service Director" title but role was clearly administrative/coordinator. Placeholder metrics ("XX%"). Only 6 months.</td></tr>
+      <tr><td>Christopher Braun</td><td>Only 7 months at a franchised dealer (Cortes Nissan). Rest is Lake City Auto Care (independent) and Brake Masters</td></tr>
+      <tr><td>Owen Williams</td><td>Current role: Service Advisor (non-management step-back). "Nissan North America" employer ambiguous — could be corporate, not a dealer</td></tr>
+      <tr><td>Royce Torres</td><td>Kenworth of Louisiana — commercial heavy-duty trucks, not passenger car franchise</td></tr>
+      <tr><td>Tracy Watkins</td><td>21 years in RV industry + EchoPark (used car reconditioning, not franchised). Zero franchised new-car dealer experience</td></tr>
+      <tr><td>Rick Castro / Jesus Castro</td><td>Current SA (non-management). Stated goal: return to government/security work. Note: applied twice under different names</td></tr>
+      <tr><td>Benjamin Whitehead</td><td>Southport Truck Group — commercial truck dealer, not passenger car franchise</td></tr>
+      <tr><td>Branden Despain</td><td>GM at custom/used car shops and Tesla Level 4 Tech. No franchised new-car dealer service management</td></tr>
+      <tr><td>Drew Miller</td><td>Midas, AAA, Mavis Discount Tire — all aftermarket/chain. No franchised dealer experience</td></tr>
+      <tr><td>Karl Konstantin</td><td>Only 2 months at a franchised dealer (Ocean Crest Chevrolet). Rest is independent shops. Currently SA.</td></tr>
+      <tr><td>Christopher Craft</td><td>Overlapping resume dates. Less than 2 years qualifying at AutoNation. Currently SA at Bob Penkhus VW (step-back)</td></tr>
+      <tr><td>Jeremy Rodecap</td><td>Currently SA at Asbury Hyundai. Was in trucking/construction 2021–2024. No clear SM title in history</td></tr>
+      <tr><td>Jacob Tussinger</td><td>SA only — VW, Mercedes, CDJR. No management title</td></tr>
+      <tr><td>Dustin Wallace</td><td>SA only at Ford dealers. No management title</td></tr>
+      <tr><td>Chrystopher Rhodes</td><td>Body shop / collision + Carvana. Body Shop Director was collision-only at independent. No franchised service lane management</td></tr>
+      <tr><td>Kimberly Moore</td><td>Currently SA at Crown Buick GMC (step-back). SM was at Duane's Dealer Alternative (independent shop)</td></tr>
+      <tr><td>DANE CLARK</td><td>Body Shop Manager at Finish Pros (independent). No franchised dealer</td></tr>
+      <tr><td>MARTIN MAGNIA</td><td>SM at VOL-TECH Inc (independent Volvo specialty shop — not a Volvo Cars franchised dealer)</td></tr>
+      <tr><td>Thomas Hagan</td><td>Caliber/Gerber/Classic Collision — body shop/collision chains only. No franchised service management</td></tr>
+      <tr><td>Matthew Le</td><td>SA only across multiple Chevrolet and Ford dealers. No management title</td></tr>
+      <tr><td>James Block</td><td>Government/municipal fleet management (650–700 vehicle fleet). Not a franchised dealership</td></tr>
+      <tr><td>Marc Robbins</td><td>SM at independent tire/auto shop and own shop. No franchised dealer</td></tr>
+      <tr><td>Jamie Ealy</td><td>SM at heavy equipment and powersports shops. No franchised new-car dealer</td></tr>
+      <tr><td>Elmore Smith</td><td>Collision Shop Manager only. No franchised service lane management</td></tr>
+      <tr><td>Travis Marsh</td><td>Firefighting, Cabela's, brief SA roles only. No franchise management</td></tr>
+      <tr><td>Cristian Giurar</td><td>District Manager at Discount Tire + currently SA at CDJR/BMW. No franchised SM title</td></tr>
+      <tr><td>Kyle Fisher</td><td>RV Service Manager at Camping World for 20 years. RV only.</td></tr>
+      <tr><td>Bobby Chaney</td><td>GM Collision Center at Prestige Ford — 38+ years collision only. Not service lane management</td></tr>
+      <tr><td>Joshua Hutchinson</td><td>Independent mechanic and shop owner only. No franchised dealer</td></tr>
+      <tr><td>Basya C. Panton</td><td>Parts Manager and SA. No service management title</td></tr>
+      <tr><td>Channing Dorsey</td><td>Parts Specialist only at multiple dealers. No service management</td></tr>
+      <tr><td>Tony Saab</td><td>District Manager at Monro + Firestone SM + Pep Boys SM — aftermarket chain only. No franchised dealer management</td></tr>
+      <tr><td>Joshua Doudna</td><td>Carvana Reconditioning Manager + independent shop. Not a franchised dealer</td></tr>
+      <tr><td>Raymond Bruneau</td><td>Kenworth body shop + ECONO Auto Painting. No franchised new-car service management</td></tr>
+      <tr><td>Morgan Sims</td><td>AAMCO Operations Manager — transmission chain, not an OEM franchised dealer</td></tr>
+      <tr><td>Patrick Roberts</td><td>Resume was blank/no content could be extracted. Could not assess.</td></tr>
+      <tr><td>M. Wain GOAD</td><td>VP/GM at manufacturing companies (power/fluid, workholdings). Not automotive dealer</td></tr>
+      <tr><td>Phil Harvell</td><td>Currently SM at Adrian Ford/Nissan but no start date listed — cannot assess tenure. Prior roles were powersports and SA</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>
